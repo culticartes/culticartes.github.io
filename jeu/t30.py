@@ -41,6 +41,9 @@ async def main():
         await g.evaluate(f"setTab('{tab}')");await g.wait_for_timeout(300)
     await g.reload(wait_until='commit');await g.wait_for_selector('#shareDaily',timeout=60000);print('2e visite cartes',await g.evaluate('DATA.length'),await g.evaluate('[nCards(),Object.keys(S.cards).map(i=>i+BYID[i].name+owned(BYID[i])+RETIRED.has(i))]'))
     print('qualite complete',await g.evaluate("""(()=>{const o={};let a=0;for(let i=0;i<300;i++)if(/^Wd/.test(pickFree(false)))a++;o.libre=a/300;for(const t of['bronze','argent','or']){let n=0,k=0;for(let i=0;i<150;i++)for(const c of drawCards(t)){n++;if(c.d.enc)k++}o[t]=k/n}return o})()"""))
+    for tab in('home','album','market','packs','profile'):
+        await g.evaluate(f"setTab('{tab}')");await g.wait_for_timeout(200);print('largeur',tab,await g.evaluate('[document.documentElement.scrollWidth,innerWidth]'))
+    print('confort',await g.evaluate("!!document.querySelector('#view [data-son]')"))
     print('ERR',er)
     # duel recu, nouveau joueur
     c2=await b.new_context(viewport={'width':390,'height':844},has_touch=True,is_mobile=True);h=await c2.new_page();h.on('pageerror',lambda e:er.append(str(e)[:200]))

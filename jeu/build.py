@@ -127,13 +127,33 @@ R('id="gOk" disabled>C\'est parti</button>','id="gOk">J\'ai 18 ans ou plus, je j
 X(r"  const ok=m\.querySelector\('#gOk'\),upd=.*?\n  m\.querySelectorAll\('input'\)\.forEach\(i=>i\.onchange=upd\);\n","  const ok=m.querySelector('#gOk');\n")
 R("""<button class="btn primary" id="dl26">Enregistrer l'image</button>""","""<button class="btn primary" id="pt26" hidden>Partager</button><button class="btn" id="dl26">Enregistrer l'image</button>""")
 R("  m.querySelector('#dl26').onclick","  const fi=new File([blob],file,{type:'image/png'}),pt=m.querySelector('#pt26');if(navigator.canShare&&navigator.canShare({files:[fi]})){pt.hidden=false;pt.onclick=()=>navigator.share({files:[fi]}).catch(()=>{})}\n  m.querySelector('#dl26').onclick")
-R("marketTick();\ndailyGift();",open('v30.js',encoding='utf-8').read()+"\nmarketTick();\ndailyGift();")
-R("S=Object.assign(defState(),pending);save();pending=null;","S=Object.assign(defState(),pending,{consent:S.consent,complet:1});save();pending=null;if(window.LEGER){location.reload();return}")
+R("marketTick();\ndailyGift();",open('v30.js',encoding='utf-8').read()+open('son.js',encoding='utf-8').read()+"\nmarketTick();\ndailyGift();")
+# v31 : sauvegarde signee, un seul import, sons des packs
+X(r"/\* Importer une sauvegarde téléchargée depuis « Mes données » \*/\nconst _bd14=bindData;\nbindData=function\(\)\{.*?\n\};\n","")
+R("{exporte_le:new Date().toISOString(),jeu:'CultiCartes',progression:S}","await (p=>signer(JSON.stringify(p)).then(signature=>({exporte_le:new Date().toISOString(),jeu:'CultiCartes',signature,progression:p})))(JSON.parse(JSON.stringify(S)))")
+R("const j=JSON.parse(await u.files[0].text()),p=j&&j.jeu==='CultiCartes'&&j.progression;","if(u.files[0].size>6e6)throw 0;const j=JSON.parse(await u.files[0].text()),p=j&&j.jeu==='CultiCartes'&&j.progression;if(p&&j.signature!==await signer(JSON.stringify(p))){toast('Sauvegarde refusée','Ce fichier a été modifié ou vient d\\'une ancienne version');u.value='';return}")
+R("if(!p||typeof p.cards!=='object'||/[<>]/.test(JSON.stringify(p)))throw 0;","if(!p||typeof p.cards!=='object'||!saine(p))throw 0;")
+R("function enregistrer(nom,data){","""/* Empreinte des sauvegardes : arrête les fichiers retouchés à la main. Le calcul est public, comme tout le code du jeu. */
+async function signer(t){const k=await crypto.subtle.importKey('raw',new TextEncoder().encode('culticartes:sauvegarde:v1:pince-monseigneur'),{name:'HMAC',hash:'SHA-256'},false,['sign']);return [...new Uint8Array(await crypto.subtle.sign('HMAC',k,new TextEncoder().encode(t)))].map(b=>b.toString(16).padStart(2,'0')).join('')}
+/* Une sauvegarde ne contient que des nombres, des booléens et du texte simple, avec la même forme que l'état du jeu */
+function saine(p){
+  const ok=(v,n)=>n<9&&(v===null||typeof v==='boolean'||(typeof v==='number'&&isFinite(v))||(typeof v==='string'&&v.length<400&&!/[<>"`]/.test(v))||(typeof v==='object'&&Object.keys(v).every(k=>!/[<>"'`&]|^__proto__$|^constructor$/.test(k)&&ok(v[k],n+1))));
+  if(!ok(p,0))return false;const m=defState();
+  return Object.keys(m).every(k=>!(k in p)||m[k]===null||p[k]===null||(typeof m[k]===typeof p[k]&&Array.isArray(m[k])===Array.isArray(p[k])));
+}
+function enregistrer(nom,data){""")
+R("busy=true;bp.classList.add('shake');setTimeout(()=>{","busy=true;bp.classList.add('shake');SON.joue('secoue');setTimeout(()=>{SON.joue('dechire');")
+R("const c=cards[+el.dataset.i];if('lm'","const c=cards[+el.dataset.i];SON.joue('carte',c.d.rar,c.holo);if('lm'")
+R(' oncontextmenu="return false"','',s.count(' oncontextmenu="return false"'))
+R("window.addEventListener('focus',hideAway);","window.addEventListener('focus',hideAway);\ndocument.addEventListener('contextmenu',e=>{if(e.target.closest&&e.target.closest('.clues'))e.preventDefault()});")
 # boutique masquée
 R("premPanel=function(){\n","premPanel=function(){\n  if(!SITE.boutique)return '';\n")
 R("if(h){h.closest('.panel').insertAdjacentHTML('beforeend','<div class=\"row\"><span class=\"small grow\">Besoin","if(h&&SITE.boutique){h.closest('.panel').insertAdjacentHTML('beforeend','<div class=\"row\"><span class=\"small grow\">Besoin")
 R("setTab('home');\ninitDb();\n</script>","setTab('home');\ninitDb();\ndocument.getElementById('charge').remove();\n</script>")
 s=s.rstrip()+('' if s.rstrip().endswith('</html>') else '\n</body>\n</html>\n')
+import base64
+H=' '.join("'sha256-"+base64.b64encode(hashlib.sha256(x.encode()).digest()).decode()+"'" for x in re.findall(r'<script>(.*?)</script>',s,flags=re.S))
+R("script-src 'self' 'unsafe-inline'","script-src 'self' "+H)
 os.makedirs('dist',exist_ok=True)
 open('dist/index.html','w',encoding='utf-8').write(s)
 for f in os.listdir('src'):
