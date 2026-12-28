@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-zOD+eD9VUVJQ5lbVnZl2T0+/6WJfK6rAHKhAmNL4z2Q=' 'sha256-O3V1ABihrx28OPZQpXJilVZKh59y02EEbBfdQ/Q7rh4=' 'sha256-WgIVStc219SkeKIp/7Cdm3siM3Or6leFg4aRiVryxS0=' 'sha256-YYic3RH/dHU0T5gIjL+X0VzFULdiXcuPM5PPmR/bfdQ=' 'sha256-pPf/B5Qel13ZxeGwMGmjR5oz1IqCR/2la61kPkJhhRY=' 'sha256-Qhe20TbN8G267rtdEFixs049BsT5HQLXtqylyj3xrgM='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-zOD+eD9VUVJQ5lbVnZl2T0+/6WJfK6rAHKhAmNL4z2Q=' 'sha256-WgIVStc219SkeKIp/7Cdm3siM3Or6leFg4aRiVryxS0=' 'sha256-YYic3RH/dHU0T5gIjL+X0VzFULdiXcuPM5PPmR/bfdQ=' 'sha256-pPf/B5Qel13ZxeGwMGmjR5oz1IqCR/2la61kPkJhhRY=' 'sha256-H6/idmSSwVP8KrXXnw+PQlmqGgnSiVYWp9OUsdP2gjg='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>CultiCartes, le jeu de culture générale à collectionner</title>
 <meta name="description" content="Devine un sujet en cinq indices et collectionne plus de 36 000 cartes. Un nouveau défi chaque jour, le même pour tout le monde. Gratuit, réservé aux 18 ans et plus.">
@@ -4554,7 +4554,7 @@ function lbTable(rows,val){
   return `<ol class="lb">${rows.map((r,i)=>`<li class="${r.id===ME?'me':''}"><span class="pos">${i+1}</span><span class="grow">${esc(lbName(r.id))}${r.title?`<br><span class="small muted">${esc(String(r.title).slice(0,60))}</span>`:''}</span><span class="price">${val(r)}</span></li>`).join('')}</ol>`;
 }
 function lbSection(){
-  if(!DB)return `<section class="panel"><h3>Classements</h3><p class="small muted">Les classements entre joueurs arriveront avec les comptes. En attendant, compare-toi à tes amis avec un défi par lien.</p></section>`;
+  if(!DB)return `<section class="panel"><h3>Classements</h3><p class="small muted">Les classements entre joueurs arriveront plus tard. En attendant, compare-toi à tes amis avec un défi par lien.</p></section>`;
   lbLoad();
   const w=weekOf(today()),end=weekStart(w+1);
   return `<section class="panel"><div class="row"><h3 class="grow">Classement de la semaine</h3><span class="chip">Fin dans ${mins(end-Date.now())}</span></div>
@@ -6489,4 +6489,5 @@ initDb();
 document.getElementById('charge').remove();
 </script>
 
+<script src="comptes.js?v=5275a912"></script>
 </body></html>

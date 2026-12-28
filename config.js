@@ -18,5 +18,9 @@ window.SITE = {
 
   /* Boutique en argent réel : à laisser sur false. La passer à true ne suffit pas pour encaisser :
      il faut un prestataire de paiement, un serveur et des conditions de vente. */
-  boutique: false
+  boutique: false,
+
+  /* Comptes joueurs (Google Firebase). Vides : tout le monde joue en invité et rien ne s'affiche.
+     Ces deux valeurs sont publiques sur tout site qui utilise Firebase. */
+  comptes: { cle: '', projet: '' }
 };
