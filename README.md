@@ -21,3 +21,8 @@ Le dossier `jeu/` garde les scripts qui construisent le site (branche `main`) : 
 Pour l'allumer : projet Firebase, connexion e-mail/mot de passe activée, base Firestore en Europe,
 règles de `jeu/firestore.rules` publiées, puis clé web et identifiant du projet dans `config.js`.
 Essai complet sur le simulateur Firebase : `jeu/essai_comptes.py`.
+
+## Thème, tirages et marché (v34)
+`jeu/v34.py` applique `jeu/v34.css`, les sons, les chances des packs et `marche.js`.
+Le marché entre joueurs s'allume avec les comptes : il faut en plus la connexion **anonyme** activée dans Firebase.
+Règles de la base : `jeu/firestore.rules`. Essai sur le simulateur : `jeu/essai_marche.py`.

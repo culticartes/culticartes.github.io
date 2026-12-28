@@ -1,16 +1,53 @@
 rules_version = '2';
 service cloud.firestore {
-  match /databases/{database}/documents {
-    // Chaque joueur lit, écrit et efface seulement sa propre sauvegarde. Tout le reste est fermé.
+  match /databases/{db}/documents {
+    // Une progression n'est lisible et modifiable que par son joueur
     match /saves/{uid} {
       function moi() { return request.auth != null && request.auth.uid == uid; }
       allow get, delete: if moi();
       allow create, update: if moi()
         && request.resource.data.keys().hasOnly(['json', 'maj'])
         && request.resource.data.keys().hasAll(['json', 'maj'])
-        && request.resource.data.json is string
-        && request.resource.data.json.size() < 900000
+        && request.resource.data.json is string && request.resource.data.json.size() < 900000
         && request.resource.data.maj is int;
+    }
+
+    // Enchères entre joueurs : tout le monde peut regarder
+    match /marche/{id} {
+      function qui() { return request.auth.uid; }
+      function n() { return request.resource.data; }
+      function a() { return resource.data; }
+      function change(c) { return n().diff(a()).affectedKeys().hasOnly(c) && n().maj == request.time; }
+      function prix(p, bas) { return p is int && p >= bas && p <= 1000000; }
+      function fini() { return a().status == 'vendu' || request.time >= a().expires; }
+
+      allow read: if true;
+
+      allow create: if request.auth != null && id.matches('^[A-Za-z0-9]{20}$')
+        && n().keys().hasOnly(['seller','card','holo','start','cap','inc','now','bid','bidder','status','paye','pris','expires','maj','cree'])
+        && n().seller == qui() && n().card is string && n().card.matches('^[A-Za-z0-9]{1,12}$') && n().holo is bool
+        && prix(n().start, 10) && prix(n().cap, 0) && prix(n().inc, 10) && prix(n().now, 0) && (n().now == 0 || n().now > n().start)
+        && n().bid == 0 && n().bidder == '' && n().status == 'open' && n().paye == false && n().pris == false
+        && n().expires is timestamp && n().expires > request.time && n().expires < request.time + duration.value(25, 'h')
+        && n().maj == request.time && n().cree == request.time;
+
+      // Enchérir : plus haut que la mise précédente, avant la fin, jamais sur sa propre carte
+      function encherir() {
+        return change(['bid','bidder','maj']) && prix(n().bid, a().start) && (a().bid == 0 || n().bid >= a().bid + a().inc);
+      }
+      // Acheter tout de suite, au prix fixé par le vendeur
+      function acheter() {
+        return change(['status','bid','bidder','maj']) && n().status == 'vendu' && a().now > 0 && n().bid == a().now && a().now > a().bid;
+      }
+      allow update: if request.auth != null && (
+        (a().status == 'open' && request.time < a().expires && qui() != a().seller && n().bidder == qui() && (encherir() || acheter()))
+        || (fini() && qui() == a().seller && change(['paye','maj']) && n().paye == true)
+        || (fini() && qui() == a().bidder && change(['pris','maj']) && n().pris == true));
+
+      // Retirer sans mise, ou ranger une enchère que l'autre a déjà réglée
+      allow delete: if request.auth != null && (
+        (qui() == a().seller && (a().bid == 0 || a().pris))
+        || (qui() == a().bidder && a().paye));
     }
   }
 }
