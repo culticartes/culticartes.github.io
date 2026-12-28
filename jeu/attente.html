@@ -1,0 +1,8 @@
+<script>
+/* Première visite : on commence avec les cartes écrites à la main, le reste arrive ensuite */
+window.SUITE=@SUITE@;
+window.LEGER=(()=>{try{const s=JSON.parse(localStorage.getItem('wikidex-v1')||'null');return !s||!(s.complet||(s.stats&&s.stats.played>0))}catch(e){return true}})();
+if(!LEGER)SUITE.forEach(u=>{const l=document.createElement('link');l.rel='preload';l.as='script';l.href=u;document.head.appendChild(l)});
+(()=>{const D=[["Il a trois cœurs.","Son sang est bleu.","Il change de couleur en un instant.","Il a huit bras.","Le poulpe"],["Elle devait être démontée au bout de 20 ans.","Elle est faite de 18 000 pièces de fer.","Elle grandit de quelques centimètres en été.","C'est la Dame de fer de Paris.","La tour Eiffel"],["Sa peau est noire.","Ses poils sont transparents et creux.","Il chasse le phoque sur la banquise.","C'est le grand ours blanc de l'Arctique.","L'ours polaire"]],d=D[Math.floor(Math.random()*D.length)];
+document.querySelector('#charge>div').insertAdjacentHTML('beforeend','<ol class="att">'+d.map((t,i)=>'<li style="animation-delay:'+(1.2+i*2.6)+'s"'+(i===4?' class="rep"':'')+'>'+t+'</li>').join('')+'</ol>')})();
+</script>

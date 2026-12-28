@@ -9,3 +9,7 @@ Disposition attendue : ce dossier dans `atelier/`, un clone de la branche `main`
    Fonds : y jaune, b bleu, r rouge, n nuit. Une vidéo dure 13 à 17 secondes et finit par `end`.
 4. Vérifier les images : `mkdir -p s; python3 mk.py -s` crée `s/*.jpg`. Le nom d'une vidéo commence par deux chiffres.
 5. Rendre : `python3 mk.py` crée les `.mp4` (1080 x 1920) avec un rythme généré.
+
+## Fabrication du jeu
+
+Le dossier `jeu/` garde les scripts qui construisent le site (branche `main`) : `build.py` assemble la page, `v30.js` contient l’arrivée rapide, le défi par lien, les défis passés et le rappel, `dev.py` crée les pages de devinettes. `jours.py` vérifie les défis des 460 premiers jours : le lancer après chaque changement.
