@@ -628,12 +628,20 @@ h1,h2,h3{font-weight:800;text-transform:uppercase;letter-spacing:.005em;line-hei
 #themeBtn{min-width:36px;justify-content:center;font-size:16px;line-height:1}
 </style>
 
-<style>#charge{position:fixed;inset:0;z-index:200;background:#0C1018;color:#fff;display:grid;place-items:center;text-align:center;font:600 18px Barlow,system-ui,sans-serif}#charge b{display:block;font:italic 800 44px "Barlow Condensed","Arial Narrow",sans-serif;text-transform:uppercase;margin-bottom:12px}#charge b span{background:#FFD23F;color:#0C1018;padding:0 .16em;border-radius:3px}</style>
+<style>#charge{position:fixed;inset:0;z-index:200;background:#0C1018;color:#fff;display:grid;place-items:center;text-align:center;font:600 18px Barlow,system-ui,sans-serif}#charge b{display:block;font:italic 800 44px "Barlow Condensed","Arial Narrow",sans-serif;text-transform:uppercase;margin-bottom:12px}#charge .att{list-style:none;margin:26px 0 0;padding:0 24px;min-height:190px}#charge .att li{opacity:0;animation:att .4s forwards;margin:9px 0;font-weight:400;font-size:19px}#charge .att .rep{font-weight:600;color:#FFD23F}@keyframes att{to{opacity:1}}#charge b span{background:#FFD23F;color:#0C1018;padding:0 .16em;border-radius:3px}</style>
 </head>
 <body>
 <div id="charge" role="status"><div><b>Culti<span>Cartes</span></b>Chargement des cartes…</div></div>
 <noscript><h1>CultiCartes</h1><p>Jeu gratuit de culture générale en français. Devine trois sujets par jour en cinq indices, puis collectionne plus de 36 000 cartes. Active JavaScript pour jouer. Réservé aux 18 ans et plus.</p><p><a href="/devinettes/">Devinettes de culture générale avec réponses</a></p></noscript>
 <script src="config.js"></script>
+<script>
+/* Première visite : on commence avec les cartes écrites à la main, le reste arrive ensuite */
+window.SUITE=["encyclo.js?v=4937a64c","encyclo2.js?v=5433551e"];
+window.LEGER=(()=>{try{const s=JSON.parse(localStorage.getItem('wikidex-v1')||'null');return !s||!(s.complet||(s.stats&&s.stats.played>0))}catch(e){return true}})();
+if(!LEGER)SUITE.forEach(u=>{const l=document.createElement('link');l.rel='preload';l.as='script';l.href=u;document.head.appendChild(l)});
+(()=>{const D=[["Il a trois cœurs.","Son sang est bleu.","Il change de couleur en un instant.","Il a huit bras.","Le poulpe"],["Elle devait être démontée au bout de 20 ans.","Elle est faite de 18 000 pièces de fer.","Elle grandit de quelques centimètres en été.","C'est la Dame de fer de Paris.","La tour Eiffel"],["Sa peau est noire.","Ses poils sont transparents et creux.","Il chasse le phoque sur la banquise.","C'est le grand ours blanc de l'Arctique.","L'ours polaire"]],d=D[Math.floor(Math.random()*D.length)];
+document.querySelector('#charge>div').insertAdjacentHTML('beforeend','<ol class="att">'+d.map((t,i)=>'<li style="animation-delay:'+(1.2+i*2.6)+'s"'+(i===4?' class="rep"':'')+'>'+t+'</li>').join('')+'</ol>')})();
+</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "CultiCartes", "applicationCategory": "GameApplication", "operatingSystem": "Navigateur web", "inLanguage": "fr", "isAccessibleForFree": true, "description": "Jeu de culture générale : devine un sujet en cinq indices, du plus difficile au plus facile, et collectionne plus de 36 000 cartes réparties en collections (sport, musique, jeux vidéo, manga, cinéma, histoire, nature…).", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "audience": {"@type": "PeopleAudience", "suggestedMinAge": 18}}</script>
 <noscript><p>CultiCartes est un jeu de culture générale : devine un sujet en cinq indices et collectionne des cartes. Il nécessite JavaScript.</p></noscript>
 <header class="top"><div class="wrap">
@@ -651,9 +659,8 @@ h1,h2,h3{font-weight:800;text-transform:uppercase;letter-spacing:.005em;line-hei
 <div class="stage" id="stage" hidden><div class="wrap" id="stageIn"></div></div>
 <div class="toasts" id="toasts" aria-live="polite"></div>
 
-<script src="encyclo.js"></script>
-<script src="encyclo2.js"></script>
-<script src="cols.js"></script><script src="fame.js"></script><script src="img3.js"></script><script src="cat2.js"></script><script src="cat3.js"></script>
+<script>if(!window.LEGER)SUITE.forEach(u=>document.write('<script src="'+u+'"><\/script>'))</script>
+<script src="cols.js?v=e5b98df5"></script><script src="fame.js?v=8db856db"></script><script src="img3.js?v=100b9698"></script><script src="cat2.js?v=caf9ddaf"></script><script src="cat3.js?v=794275d5"></script>
 <script>/* v25 : personnages ajoutés aux univers, œuvres mineures retirées des collections, collection Catch */(function(){const F=window.COLFIX,M=window.COLM;if(!F||!M)return;for(const u in F.rem){const r=new Set(F.rem[u]);if(M[u])M[u]=M[u].filter(i=>!r.has(i))}for(const u in F.add){M[u]=[...new Set((F.add[u]||[]).concat(M[u]||[]))]}window.COLS=(window.COLS||[]).concat(F.cols);Object.assign(M,F.colm)})();</script>
 <script>window.COLS=(window.COLS||[]).concat([["kamasutra","Kamasutra","XP","🔥"],["drogues","Drogues","DG","💊"],["starsx","Stars du X","XS","⭐"]]);window.COLM=Object.assign(window.COLM||{},{drogues:["C14","C21","C17","C22","C8","C5","C3","C34"].concat((window.ENC_RAW3||[]).filter(l=>l.split("|")[1]==="DG").map(l=>l.split("|")[0])),starsx:(window.ENC_RAW3||[]).filter(l=>l.split("|")[1]==="XS").map(l=>l.split("|")[0])});window.COLM=Object.assign(window.COLM||{},{kamasutra:["X39", "X40", "X41", "X42", "X43", "X44", "X45", "X46", "XP1", "XP2", "XP3", "XP4", "XP5", "XP6", "XP7", "XP8", "XP9", "XP10", "XP11", "XP12", "XP13", "XP14", "XP15", "XP16", "XP17", "XP18", "XP19", "XP20", "XP21", "XP22", "XP23", "XP24", "XP25", "XP26", "XP27", "XP28", "XP29", "XP30", "XP31", "XP32", "XP33"]});</script>
 <script>
@@ -3288,7 +3295,7 @@ const ADULT = new Set(['X','XP','XS','DG','C']);
 const RAR = {c:'Commun',r:'Rare',e:'Épique',l:'Légendaire',m:'Mythique'};
 const ARTIFACT_URL = /^https?:/.test(location.protocol)?(location.origin+location.pathname).replace(/index\.html$/,'').replace(/\/$/,''):'';
 const EPOCH = Date.UTC(2026,10,1);
-const CLUE_TIME = 20000, AWAY_GRACE = 3;
+const CLUE_TIME = 20000, AWAY_GRACE = 12;
 const BASE = {c:120,r:360,e:1100,l:3600,m:12000}, HOLO_MUL = 2.6, TAX = .05;
 const SHOP = {booster:400, premium:1500};
 
@@ -3516,7 +3523,7 @@ function renderHome(){
         <li>Un sujet mystère, cinq indices du plus dur au plus facile. Tu as 20 secondes par indice.</li>
         <li>Moins tu utilises d'indices, plus tu gagnes de points et de orbes.</li>
         <li>Chaque sujet trouvé rejoint ton album. En mode libre, les Rares et plus se gagnent en fragments. Trouvé au 1er indice ? La carte devient brillante.</li>
-        <li>Quitter la page pendant une question fait perdre la carte. Pas de triche !</li>
+        <li>Quitter la page plus de 12 secondes pendant une question fait perdre la carte. Pas de triche !</li>
       </ol>
       <button class="btn primary" id="introOk">C'est parti</button>
     </section>`:''}
@@ -3644,8 +3651,8 @@ function startRound(){
   SES.round={d,rev:1,wrong:[],msg:'',over:false};
   if(SES.mode==='daily'){
     const cur=S.daily[SES.opts.day].cur;
-    /* Une carte du jour déjà ouverte puis abandonnée (rechargement, fermeture) est perdue */
-    if(cur&&cur.id===d.id){SES.round.rev=cur.rev;SES.round.wrong=cur.wrong;finishRound(false,'left');return}
+    /* Une carte du jour ouverte puis quittée reprend avec un indice de plus */
+    if(cur&&cur.id===d.id){SES.round.rev=Math.min(5,cur.rev+1);SES.round.wrong=cur.wrong||[];SES.round.msg='Tu avais quitté cette carte : tu la reprends avec un indice de plus.'}
   }
   persistRound();renderRound(true);
 }
@@ -3706,7 +3713,7 @@ function renderRound(fresh){
     <div class="feedback" id="fb" aria-live="polite">${esc(R.msg)}</div>
     ${guessForm()}
     <div class="round-actions"><button class="btn ghost" id="nextClue">${R.rev<5?'Indice suivant · −1 pt':'Abandonner cette carte'}</button></div>
-    <p class="rule-note">${clueTime()/1000} s par indice. Quitter la page fait perdre la carte.</p>`;
+    <p class="rule-note">${clueTime()/1000} s par indice. Si tu quittes la page plus de ${AWAY_GRACE} secondes, la carte est perdue.</p>`;
   $('#quit').onclick=closeStage;
   $('#nextClue').onclick=()=>{if(R.rev<5){R.rev++;R.msg='';persistRound();renderRound(true)}else finishRound(false)};
   bindGuess(v=>{
@@ -3741,7 +3748,7 @@ function cheatPenalty(){
   if(roundActive())finishRound(false,'left');
   else if(CH&&!CH.done){CH.cheat=true;endChrono()}
 }
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&cheatActive())cheatPenalty()});
+let PARTI=0;document.addEventListener('visibilitychange',()=>{if(document.hidden){PARTI=Date.now();return}if(PARTI&&Date.now()-PARTI>AWAY_GRACE*1000&&cheatActive())cheatPenalty();else hideAway();PARTI=0});
 window.addEventListener('blur',()=>{
   if(!cheatActive()||AWAY)return;
   let n=AWAY_GRACE;
@@ -5149,6 +5156,7 @@ privacy:['Politique de confidentialité',()=>`
 <h3>Mineurs</h3><p>Le jeu est réservé aux personnes de 18 ans et plus.</p>`],
 cookies:['Cookies et stockage',()=>`
 <p>CultiCartes ne dépose aucun cookie. Votre progression est enregistrée dans le stockage local du navigateur, sous le nom « wikidex-v1 ». Cet enregistrement est nécessaire au jeu, il ne demande donc pas de consentement.</p>
+<p>Les fichiers du jeu (cartes, images, polices) sont aussi gardés dans le cache du navigateur, pour que le jeu s'ouvre plus vite et sans réseau. Ce cache ne contient aucune donnée sur vous et s'efface avec les données du site.</p>
 <p>Il n'y a ni publicité, ni mesure d'audience, ni bouton de réseau social. Les liens vers Wikipédia ne s'ouvrent que si vous cliquez dessus.</p>
 <p>Pour tout effacer : Profil, « Mes données », « Tout effacer », ou videz les données du site dans votre navigateur.</p>`],
 cgu:['Conditions d\'utilisation',()=>`
@@ -5180,15 +5188,11 @@ function consentGate(){
   if(S.consent&&S.consent.v===LEGAL_V)return;
   const m=document.createElement('div');m.className='modal gate';
   m.innerHTML=`<div class="sheet" role="dialog" aria-modal="true" aria-labelledby="gT">
-    <h2 id="gT" style="font-size:26px">Bienvenue sur CultiCartes</h2>
-    <p class="small">Le jeu est gratuit et réservé aux adultes : certaines cartes parlent de sexualité, de drogues et de crimes. Il n'utilise ni publicité ni traceur, et ne garde que ce qui sert à jouer.</p>
-    <label class="chk"><input type="checkbox" id="gA"> <b>J'ai 18 ans ou plus.</b></label>
-    <label class="chk"><input type="checkbox" id="gC"> <span>J'accepte les <button class="lnk" data-doc="cgu">conditions d'utilisation</button> et j'ai lu la <button class="lnk" data-doc="privacy">politique de confidentialité</button>.</span></label>
-    <p class="small muted">Aucun cookie n'est déposé (<button class="lnk" data-doc="cookies">en savoir plus</button>).</p>
-    <button class="btn primary block" id="gOk" disabled>C'est parti</button><a class="small" style="text-align:center" href="https://fr.vikidia.org/">J'ai moins de 18 ans : quitter le site</a><a class="small" style="text-align:center" href="/devinettes/">Devinettes de culture générale avec réponses</a></div>`;
+    <h2 id="gT" style="font-size:28px">${(h=>h?`Ton ami a fait ${h[1]}/15. Tu fais mieux ?`:/^#defi-/.test(location.hash)?"Un ami te défie !":"Trois sujets à deviner par jour")(location.hash.match(/^#j\d+-(\d{1,2})-/))}</h2><p>Cinq indices pour trouver. Chaque bonne réponse devient une carte de ta collection.</p>
+    <p class="small">Le jeu est gratuit et réservé aux adultes : certaines cartes parlent de sexualité, de drogues et de crimes. Ni compte, ni publicité, ni cookie.</p>
+    <button class="btn primary block" id="gOk">J'ai 18 ans ou plus, je joue</button><p class="small muted" style="text-align:center">En jouant, tu acceptes les <button class="lnk" data-doc="cgu">conditions d'utilisation</button>. Lis aussi la <button class="lnk" data-doc="privacy">politique de confidentialité</button> et la <button class="lnk" data-doc="cookies">page sur les cookies</button>.</p><a class="small" style="text-align:center" href="https://fr.vikidia.org/">J'ai moins de 18 ans : quitter le site</a><a class="small" style="text-align:center" href="/devinettes/">Devinettes de culture générale avec réponses</a></div>`;
   document.body.appendChild(m);
-  const ok=m.querySelector('#gOk'),upd=()=>{ok.disabled=!(m.querySelector('#gC').checked&&m.querySelector('#gA').checked)};
-  m.querySelectorAll('input').forEach(i=>i.onchange=upd);
+  const ok=m.querySelector('#gOk');
   ok.onclick=()=>{S.consent={v:LEGAL_V,at:Date.now(),age:'18'};save();m.remove()};
 }
 /* Classement : participation volontaire (nom de profil visible des autres joueurs) */
@@ -5212,8 +5216,8 @@ function bindData(){
     try{
       const j=JSON.parse(await u.files[0].text()),p=j&&j.jeu==='CultiCartes'&&j.progression;
       if(!p||typeof p.cards!=='object'||/[<>]/.test(JSON.stringify(p)))throw 0;
-      const cards={};for(const [id,c] of Object.entries(p.cards))if(BYID[id]&&c&&c.n>0)cards[id]={n:Math.floor(+c.n)||1,h:Math.floor(+c.h)||0};
-      const n=Object.assign(defState(),p,{cards,coins:Math.max(0,Math.floor(+p.coins)||0),consent:S.consent,pass:false});
+      const cards={};for(const [id,c] of Object.entries(p.cards))if((BYID[id]||(window.LEGER&&/^Wd[0-9]+$/.test(id)))&&c&&c.n>0)cards[id]={n:Math.floor(+c.n)||1,h:Math.floor(+c.h)||0};
+      const n=Object.assign(defState(),p,{cards,coins:Math.max(0,Math.floor(+p.coins)||0),consent:S.consent,pass:false,complet:1});
       localStorage.setItem(LS_KEY,JSON.stringify(n));location.reload();
     }catch(e){toast('Sauvegarde illisible','Choisis un fichier téléchargé depuis CultiCartes')}
   };
@@ -5393,7 +5397,7 @@ bindData=function(){
   dl.insertAdjacentHTML('afterend',`<button class="btn sm ghost" id="impBtn">Importer une sauvegarde</button><input type="file" id="impFile" accept="application/json,.json" hidden>`);
   const b=$('#impBtn'),f=$('#impFile');let pending=null,arm=0;
   b.onclick=()=>{
-    if(pending&&Date.now()-arm<8000){S=Object.assign(defState(),pending);save();pending=null;toast('Sauvegarde importée',plural(Object.keys(S.cards).length,'carte'));updateHeader();render();return}
+    if(pending&&Date.now()-arm<8000){S=Object.assign(defState(),pending,{consent:S.consent,complet:1});save();pending=null;if(window.LEGER){location.reload();return}toast('Sauvegarde importée',plural(Object.keys(S.cards).length,'carte'));updateHeader();render();return}
     f.click();
   };
   f.onchange=async()=>{
@@ -5945,10 +5949,11 @@ const showImg26=async(cv,file,title,alt)=>{
   m.innerHTML=`<div class="sheet" role="dialog" aria-modal="true" aria-label="${esc(title)}"><h2 style="font-size:22px">${esc(title)}</h2>
     <img src="${url}" alt="${esc(alt)}" style="width:100%;max-width:340px;align-self:center;border-radius:14px">
     <p class="small muted">Sur téléphone, appuie longuement sur l'image pour l'enregistrer, puis publie-la en story.</p>
-    <div class="actions"><button class="btn primary" id="dl26">Enregistrer l'image</button><button class="btn ghost" id="cp26">Copier</button></div>
+    <div class="actions"><button class="btn primary" id="pt26" hidden>Partager</button><button class="btn" id="dl26">Enregistrer l'image</button><button class="btn ghost" id="cp26">Copier</button></div>
     <button class="btn ghost" id="closeM">Fermer</button></div>`;
   document.body.appendChild(m);const close=()=>m.remove();m.onclick=e=>{if(e.target===m)close()};m.querySelector('#closeM').onclick=close;
   const blob=await new Promise(r=>cv.toBlob(r,'image/png'));
+  const fi=new File([blob],file,{type:'image/png'}),pt=m.querySelector('#pt26');if(navigator.canShare&&navigator.canShare({files:[fi]})){pt.hidden=false;pt.onclick=()=>navigator.share({files:[fi]}).catch(()=>{})}
   m.querySelector('#dl26').onclick=async e=>{const b=e.currentTarget;try{enregistrer(file,blob);b.textContent='Enregistrée'}catch(err){b.textContent='Appuie longuement sur l\'image';b.disabled=true}};
   m.querySelector('#cp26').onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.write([new ClipboardItem({'image/png':blob})]);b.textContent='Image copiée'}catch(err){b.textContent='Copie impossible ici';b.disabled=true}};
 };
@@ -6179,6 +6184,152 @@ new MutationObserver(ms=>{for(const m of ms){if(m.type==='characterData')walk27(
   .observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['aria-label','title','placeholder']});
 walk27(document.body);
 if(!S.v27){S.v27=true;save();S.consent&&setTimeout(()=>toast('Nouveau nom pour ta monnaie','Voici les Cultisous : même solde, nouvelle pièce'),2200)}
+}
+
+
+/* ===== v30 : rejoindre plus vite, revenir plus souvent ===== */
+{
+document.head.insertAdjacentHTML('beforeend',`<style>
+.ami30{background:var(--accent-soft);border-radius:12px;padding:12px 14px;font-size:16px;line-height:1.45;text-align:left}
+.arch30{display:grid;grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:8px}
+.arch30 button{border:1.5px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);min-height:52px;font:inherit;font-size:13px;line-height:1.25;cursor:pointer;padding:6px}
+.arch30 button b{display:block;font-family:var(--f-display);font-size:18px}
+.arch30 button[disabled]{opacity:.55;cursor:default}
+.rap30{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.rap30 select{font:inherit;font-size:16px;min-height:44px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);padding:0 10px}
+</style>`);
+
+/* --- Cartes mieux choisies : les cartes écrites à la main, avec photo, passent devant tant qu'il en reste --- */
+const _gw30=guessW;guessW=d=>/^Wd/.test(d.id)?_gw30(d):_gw30(d)*6;
+const _dc30=drawCards;drawCards=function(type){
+  const out=_dc30(type);if(type==='col')return out;
+  const main=visible().filter(d=>!d.enc&&!owned(d));
+  for(const o of out){
+    if(!o.d.enc||owned(o.d)||Math.random()>.65)continue;
+    const p=main.filter(d=>d.rar===o.d.rar&&!out.some(x=>x.d===d));if(p.length)o.d=p[Math.floor(Math.random()*p.length)];
+  }
+  return out;
+};
+
+/* Une carte retirée de l'album ne sort plus au défi du jour (à partir du nº 59, pour ne pas changer celui d'aujourd'hui) */
+const ecartees30=new Set(window.QC26?QC26.out.map(x=>x.id):[]);
+const _di30=dailyIds;dailyIds=day=>{
+  const ids=_di30(day);if(day<59||!ids.some(i=>RETIRED.has(i)))return ids;
+  const r=rng(day*17+5);return ids.map(id=>{if(!RETIRED.has(id))return id;const p=SAFE.filter(x=>x.rar===BYID[id].rar&&!RETIRED.has(x.id)&&!ecartees30.has(x.id)&&!ids.includes(x.id));return p[Math.floor(r()*p.length)].id});
+};
+
+/* Une carte trouvée dans un défi passé est gagnée entière, comme au défi du jour */
+const _gc30=gainCard;gainCard=(d,holo,res,mode)=>_gc30(d,holo,res,SES&&SES.opts&&SES.opts.arch?'daily':mode===undefined?SES&&SES.mode:mode);
+
+/* --- Un seul message à la fois, et jamais par-dessus une question --- */
+const _to30=toast;let FILE30=[],TT30=null;
+const vider30=()=>{
+  TT30=null;if(!FILE30.length)return;
+  if(roundActive()||document.querySelector('.modal.gate')){TT30=setTimeout(vider30,400);return}
+  const l=FILE30;FILE30=[];$('#toasts').innerHTML='';
+  if(l.length===1)_to30(...l[0]);else _to30(l.length+(l.every(x=>/^(\+|Badge|Mission|Niveau)/.test(x[0]))?' récompenses':' messages'),l.map(x=>x[0]).join(' · '));
+};
+toast=(t,s)=>{FILE30.push([t,s]);if(!TT30)TT30=setTimeout(vider30,250)};
+
+/* --- Le score du défi du jour voyage dans le lien : #j<jour>-<points>-<indices> --- */
+let AMI30=null,ASEEN30='';
+const lireAmi30=()=>{const h=location.hash.match(/^#j(\d{1,5})-(\d{1,2})-([0-5]{3})$/);if(!h||location.hash===ASEEN30)return false;ASEEN30=location.hash;
+  const pts=[...h[3]].reduce((a,c)=>a+(+c?6-c:0),0);if(pts!==+h[2])return false;AMI30={day:+h[1],pts,pat:h[3]};return true};
+lireAmi30();window.addEventListener('hashchange',()=>{if(lireAmi30()&&stage.hidden){setTab('home')}});
+const _ds30=dailyShareText;dailyShareText=function(day){
+  const t=_ds30(day),st=S.daily[day];if(!t||!ARTIFACT_URL||st.res.length<3)return t;
+  const pts=st.res.reduce((a,r)=>a+r.pts,0);
+  return t.replace(/\n[^\n]*$/,'')+'\n'+ARTIFACT_URL+'/#j'+day+'-'+pts+'-'+st.res.map(r=>r.ok?r.rev:0).join('');
+};
+const amiDuJour30=()=>AMI30&&AMI30.day===today()?AMI30:null;
+const duel30=pts=>{const a=amiDuJour30();if(!a)return '';
+  return `<div class="ami30">${pts>a.pts?`<b>Tu bats ton ami : ${pts} à ${a.pts}.</b> Renvoie-lui ton score.`:pts===a.pts?`<b>Égalité avec ton ami : ${pts} partout.</b> La revanche est demain.`:`<b>Ton ami garde l'avantage : ${a.pts} à ${pts}.</b> La revanche est demain.`}</div>`};
+
+/* --- Partager avec le menu du téléphone, copier ailleurs --- */
+const _ct30=copyText;copyText=function(text,btn,slot){
+  if(navigator.share&&matchMedia('(pointer:coarse)').matches){navigator.share({text}).catch(e=>{if(!e||e.name!=='AbortError')_ct30(text,btn,slot)});return}
+  _ct30(text,btn,slot);
+};
+
+/* --- Rappel quotidien dans l'agenda du joueur, sans compte ni notification --- */
+const ics30=h=>{
+  const d=new Date();d.setDate(d.getDate()+1);const p=n=>String(n).padStart(2,'0'),j=''+d.getFullYear()+p(d.getMonth()+1)+p(d.getDate());
+  return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//CultiCartes//FR','BEGIN:VEVENT','UID:rappel-'+Date.now()+'@culticartes','DTSTAMP:'+new Date().toISOString().replace(/[-:]|\.\d+/g,''),'DTSTART:'+j+'T'+p(h)+'0000','DURATION:PT5M','RRULE:FREQ=DAILY','SUMMARY:Défi CultiCartes','DESCRIPTION:Trois sujets à deviner : '+ARTIFACT_URL,'URL:'+ARTIFACT_URL,'TRANSP:TRANSPARENT','BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:Défi CultiCartes','TRIGGER:PT0M','END:VALARM','END:VEVENT','END:VCALENDAR',''].join('\r\n');
+};
+let INST30=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();INST30=e;if(stage.hidden&&TAB==='home')render()});
+window.addEventListener('appinstalled',()=>{INST30=null});
+const app30=()=>matchMedia('(display-mode:standalone)').matches||navigator.standalone;
+const ios30=/iPhone|iPad/.test(navigator.userAgent);
+const rappel30=()=>S.rappel?'':`<section class="panel" id="rap30"><h3 style="font-size:20px">Reviens demain pour garder ta série</h3>
+  <p class="small muted">Le prochain défi arrive dans ${untilMidnight()}. Ajoute un rappel à ton agenda : il reste sur ton appareil, et tu peux le supprimer quand tu veux.</p>
+  <div class="rap30"><select id="rapH" aria-label="Heure du rappel">${[8,12,18,21].map(h=>`<option value="${h}" ${h===18?'selected':''}>${h} h</option>`).join('')}</select><button class="btn" id="rapOk">Ajouter le rappel</button>${INST30&&!app30()?'<button class="btn" id="instOk">Installer le jeu</button>':''}<button class="lnk" id="rapNon">Non merci</button></div>
+  ${ios30&&!app30()?'<p class="small muted">Sur iPhone, tu peux aussi garder le jeu sous la main : touche Partager, puis « Sur l\'écran d\'accueil ».</p>':''}</section>`;
+const lierRappel30=()=>{
+  const fin=()=>{S.rappel=1;save();const r=$('#rap30');if(r)r.remove()};
+  const o=$('#rapOk');if(o)o.onclick=()=>{enregistrer('rappel-culticartes.ics',new Blob([ics30(+$('#rapH').value)],{type:'text/calendar'}));fin();toast('Rappel prêt','Ouvre le fichier pour l\'ajouter à ton agenda')};
+  const n=$('#rapNon');if(n)n.onclick=fin;
+  const i=$('#instOk');if(i)i.onclick=()=>{const e=INST30;INST30=null;i.remove();if(e)e.prompt()};
+};
+
+/* --- Défis des jours passés --- */
+const dateDe30=day=>new Date(EPOCH+(day-1)*864e5).toLocaleDateString('fr-FR',{day:'numeric',month:'short',timeZone:'UTC'});
+const faitLe30=day=>{const st=S.daily[day];if(st&&st.res.length>=3)return st.res.reduce((a,r)=>a+r.pts,0);return S.arch&&S.arch[day]!==undefined?S.arch[day]:null};
+const jouerArch30=day=>startSession('duel',dailyIds(day),{arch:day,vs:null});
+let ARCHN30=6;
+const passes30=()=>{const l=[];for(let d=today()-1;d>=1;d--)l.push(d);return l};
+const archPanel30=()=>{
+  const l=passes30(),reste=l.filter(d=>faitLe30(d)===null).length;
+  return `<section class="panel" id="arch30"><div class="row"><h3 class="grow">Défis des jours passés</h3><span class="chip">${reste?reste+' à jouer':'tous joués'}</span></div>
+    <p class="small muted">Trois sujets par défi. Ils remplissent ton album, sans compter dans ta série.</p>
+    <div class="arch30">${l.slice(0,ARCHN30).map(d=>{const f=faitLe30(d);return `<button data-arch="${d}" ${f===null?'':'disabled'}><b>${dateDe30(d)}</b>${f===null?'Jouer':f+'/15'}</button>`}).join('')}</div>
+    ${l.length>ARCHN30?'<button class="btn ghost" id="archPlus">Voir les autres</button>':''}</section>`;
+};
+const lierArch30=()=>{
+  document.querySelectorAll('[data-arch]').forEach(b=>b.onclick=()=>jouerArch30(+b.dataset.arch));
+  const p=$('#archPlus');if(p)p.onclick=()=>{ARCHN30+=24;const y=scrollY;renderHome();scrollTo(0,y)};
+};
+const _st30=sesTitle;sesTitle=()=>SES&&SES.opts&&SES.opts.arch?'Défi du '+dateDe30(SES.opts.arch):_st30();
+
+/* --- Une question du défi du jour quittée se reprend, avec un indice de plus --- */
+const _cs30=closeStage;closeStage=function(){if(roundActive()&&SES.mode==='daily')SES.round.over=true;_cs30()};
+
+/* --- Fin de partie --- */
+const _es30=endSession;endSession=function(){
+  const o=(SES&&SES.opts)||{},res=SES?SES.results.slice():[],pts=res.reduce((a,r)=>a+r.pts,0),mode=SES&&SES.mode;
+  if(o.arch){
+    S.arch=S.arch||{};S.arch[o.arch]=pts;save();SES.mode='arch';_es30();
+    const t=stageIn.querySelector('.stage-head .t');if(t)t.textContent='Défi du '+dateDe30(o.arch);
+    const n=passes30().find(d=>faitLe30(d)===null);
+    if(n){const d=$('#done');d.classList.remove('primary');d.insertAdjacentHTML('afterend',`<button class="btn primary" id="suiv30">Défi du ${dateDe30(n)}</button>`);$('#suiv30').onclick=()=>jouerArch30(n)}
+    return;
+  }
+  _es30();
+  if(mode==='daily'){
+    const sh=$('#share');
+    if(sh){sh.textContent='Défier un ami avec mon score';sh.closest('.panel').insertAdjacentHTML('afterbegin',duel30(pts))}
+    const sum=stageIn.querySelector('.sum-list'),n=passes30().find(d=>faitLe30(d)===null);
+    if(sum)sum.insertAdjacentHTML('afterend',rappel30());lierRappel30();
+    const d=$('#done');if(d&&n){d.classList.remove('primary');d.insertAdjacentHTML('afterend','<button class="btn primary" id="suiv30">Jouer le défi d\'un autre jour</button>');$('#suiv30').onclick=()=>jouerArch30(n)}
+    preparer30();
+  }
+};
+
+/* --- Accueil --- */
+const _rh30=renderHome;renderHome=function(){
+  _rh30();const lead=document.querySelector('#view .panel.lead');if(!lead)return;
+  const st=S.daily[today()],done=st&&st.res.length>=3,a=amiDuJour30();
+  if(a)lead.querySelector('.daily-head').insertAdjacentHTML('afterend',done?duel30(st.res.reduce((x,r)=>x+r.pts,0)):`<div class="ami30"><b>Ton ami a fait ${a.pts}/15.</b> Ce sont les mêmes trois sujets pour toi : fais mieux.</div>`);
+  const sd=$('#shareDaily');if(sd)sd.textContent='Défier un ami avec mon score';
+  lead.insertAdjacentHTML('afterend',(done?rappel30():'')+archPanel30());lierArch30();lierRappel30();
+  if(window.LEGER){const m=$('#playFree');if(m)m.closest('.panel').insertAdjacentHTML('beforeend','<p class="small muted">Tu joues avec les cartes de départ. L\'encyclopédie de plus de 36 000 cartes s\'ajoute toute seule à ta prochaine visite. <button class="lnk" id="tout30">L\'ajouter maintenant</button></p>');
+    const t=$('#tout30');if(t)t.onclick=()=>{S.complet=1;save();location.reload()}}
+};
+
+/* --- Le reste des cartes se télécharge pendant que le nouveau joueur lit son score --- */
+let PREP30=false;
+const preparer30=()=>{if(PREP30||!window.LEGER)return;PREP30=true;(window.SUITE||[]).forEach(u=>fetch(u,{priority:'low'}).then(r=>r.blob()).catch(()=>{}))};
+if('serviceWorker' in navigator&&location.protocol==='https:')window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));
 }
 
 marketTick();

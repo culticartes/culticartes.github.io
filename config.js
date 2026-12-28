@@ -4,7 +4,7 @@ window.SITE = {
   editeur: 'Baptiste Fernagut',
   email: 'culticartes@gmail.com',
   hebergeur: 'GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis (pages.github.com)',
-  miseAJour: '27 décembre 2026',
+  miseAJour: '28 décembre 2026',
 
   /* Contenus. Mettre false pour les masquer d'un coup. */
   imagesNonLibres: true,   // images « non libre » et « marque déposée »
