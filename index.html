@@ -3662,7 +3662,8 @@ function clueItems(d,rev,fresh){
 function guessForm(){
   return `<form class="guess" id="guessForm" autocomplete="off"><div class="field"><input type="text" id="guessInput" placeholder="Ta réponse…" aria-label="Ta réponse" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="send"><ul class="sugg" id="sugg" role="listbox" hidden></ul></div><button class="btn primary" type="submit">Valider</button></form>`;
 }
-const NAMES = [...new Set([...DATA.map(d=>d.name),...DECOYS])].map(n=>({n,k:normFull(n),adult:DATA.some(d=>d.name===n&&ADULT.has(d.cat))})).sort((a,b)=>a.k.localeCompare(b.k));
+const NOMS_ADULTES=new Set(DATA.filter(d=>ADULT.has(d.cat)).map(d=>d.name));
+const NAMES = [...new Set([...DATA.map(d=>d.name),...DECOYS])].map(n=>({n,k:normFull(n),adult:NOMS_ADULTES.has(n)})).sort((a,b)=>a.k.localeCompare(b.k));
 function suggest(q){
   const k=normFull(q); if(k.length<2) return [];
   const starts=[],inside=[];
