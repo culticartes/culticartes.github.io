@@ -57,10 +57,10 @@ async def chrono(b,n,st):
     f.o['k']=1;await f.g.evaluate("document.querySelector('#guessInput').focus({preventScroll:true});stage.style.paddingBottom='420px'");await f.avance(.7);await f.pose(0,z=.87);f.cap('objectif : 8 en une minute',1.9,1195,70);await f.vue();await f.att(1.3)
     for i,(c,m) in enumerate(L):
         if i==len(L)-1:
-            r=await f.g.evaluate("(CH.end-Date.now())/1000");await f.saut(max(0,r-3.3));await f.att(1.7);await f.vue();await f.tape('do',5)
+            r=await f.g.evaluate("(CH.end-Date.now())/1000");await f.saut(max(0,r-2.4));await f.att(1.3);await f.vue();await f.tape("dod",4)
             break
         if i:
-            await f.pose(.12,z=.87);await f.att(.55 if i<5 else .4);await f.saut(2.4 if i<5 else 3.5)
+            await f.pose(.12,z=.87);await f.att(.55 if i<5 else .4);await f.saut(5.4)
         await f.pose(.1,z=.87);await f.tape(m,15);await f.valide(haut=None);await f.att(.25)
         if i in(0,3):await f.vue()
     for _ in range(40):
