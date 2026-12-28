@@ -17,7 +17,7 @@ On ne fabrique donc plus d'affiches animées. On filme de vraies parties du jeu,
 Interdit :
 - « envoie ça à », « tague », « abonne-toi », « ton score en commentaire », « lien en bio », « gratuit », le nombre de cartes ;
 - logo ajouté, écran de fin, slogan, accroche en capitales, fond jaune ou rouge, musique techno ;
-- ouvrir un pack sans enjeu.
+- ouvrir un pack sans enjeu, ou choisir le tirage (la partie `pack` est suspendue pour cette raison).
 
 ## Filmer (`film/`)
 
