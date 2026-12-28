@@ -22,5 +22,5 @@ window.SITE = {
 
   /* Comptes joueurs (Google Firebase). Vides : tout le monde joue en invité et rien ne s'affiche.
      Ces deux valeurs sont publiques sur tout site qui utilise Firebase. */
-  comptes: { cle: '', projet: '' }
+  comptes: { cle: 'AIzaSyCldVyhTX6-b_JKIwc2NQ3NyRt4mtP1Ces', projet: 'culticartes-a3855' }
 };
