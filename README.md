@@ -1,0 +1,11 @@
+# Atelier vidéo CultiCartes
+
+Disposition attendue : ce dossier dans `atelier/`, un clone de la branche `main` à côté dans `site/`.
+
+1. Choisir des cartes : `python3 cartes.py` écrit `cards.json` (id, cat, name, r = rareté, cred, clues, fact).
+   Garder uniquement les images « Public domain » ou « CC0 » dans `cred`. Pas de personne vivante, de marque, ni de catégorie adulte (XS, X, XP, DG, C).
+2. Capturer les cartes : `python3 cap.py N39 M36` crée `c/<id>.png`.
+3. Écrire `spec.json` : même forme que `publiees.json`. Types de scènes : hook, card, wall, four, clue, end.
+   Fonds : y jaune, b bleu, r rouge, n nuit. Une vidéo dure 13 à 17 secondes et finit par `end`.
+4. Vérifier les images : `mkdir -p s; python3 mk.py -s` crée `s/*.jpg`. Le nom d'une vidéo commence par deux chiffres.
+5. Rendre : `python3 mk.py` crée les `.mp4` (1080 x 1920) avec un rythme généré.
