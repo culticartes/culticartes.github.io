@@ -632,7 +632,7 @@ h1,h2,h3{font-weight:800;text-transform:uppercase;letter-spacing:.005em;line-hei
 </head>
 <body>
 <div id="charge" role="status"><div><b>Culti<span>Cartes</span></b>Chargement des cartes…</div></div>
-<noscript><h1>CultiCartes</h1><p>Jeu gratuit de culture générale en français. Devine trois sujets par jour en cinq indices, puis collectionne plus de 36 000 cartes. Active JavaScript pour jouer. Réservé aux 18 ans et plus.</p></noscript>
+<noscript><h1>CultiCartes</h1><p>Jeu gratuit de culture générale en français. Devine trois sujets par jour en cinq indices, puis collectionne plus de 36 000 cartes. Active JavaScript pour jouer. Réservé aux 18 ans et plus.</p><p><a href="/devinettes/">Devinettes de culture générale avec réponses</a></p></noscript>
 <script src="config.js"></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "CultiCartes", "applicationCategory": "GameApplication", "operatingSystem": "Navigateur web", "inLanguage": "fr", "isAccessibleForFree": true, "description": "Jeu de culture générale : devine un sujet en cinq indices, du plus difficile au plus facile, et collectionne plus de 36 000 cartes réparties en collections (sport, musique, jeux vidéo, manga, cinéma, histoire, nature…).", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "audience": {"@type": "PeopleAudience", "suggestedMinAge": 18}}</script>
 <noscript><p>CultiCartes est un jeu de culture générale : devine un sujet en cinq indices et collectionne des cartes. Il nécessite JavaScript.</p></noscript>
@@ -5185,7 +5185,7 @@ function consentGate(){
     <label class="chk"><input type="checkbox" id="gA"> <b>J'ai 18 ans ou plus.</b></label>
     <label class="chk"><input type="checkbox" id="gC"> <span>J'accepte les <button class="lnk" data-doc="cgu">conditions d'utilisation</button> et j'ai lu la <button class="lnk" data-doc="privacy">politique de confidentialité</button>.</span></label>
     <p class="small muted">Aucun cookie n'est déposé (<button class="lnk" data-doc="cookies">en savoir plus</button>).</p>
-    <button class="btn primary block" id="gOk" disabled>C'est parti</button><a class="small" style="text-align:center" href="https://fr.vikidia.org/">J'ai moins de 18 ans : quitter le site</a></div>`;
+    <button class="btn primary block" id="gOk" disabled>C'est parti</button><a class="small" style="text-align:center" href="https://fr.vikidia.org/">J'ai moins de 18 ans : quitter le site</a><a class="small" style="text-align:center" href="/devinettes/">Devinettes de culture générale avec réponses</a></div>`;
   document.body.appendChild(m);
   const ok=m.querySelector('#gOk'),upd=()=>{ok.disabled=!(m.querySelector('#gC').checked&&m.querySelector('#gA').checked)};
   m.querySelectorAll('input').forEach(i=>i.onchange=upd);
