@@ -2,39 +2,41 @@
 
 Disposition attendue : ce dossier dans `atelier/`, un clone de la branche `main` à côté dans `site/`.
 
-## Le principe (depuis le 28 décembre 2026)
+## Le principe (depuis le 28 décembre 2026, deuxième version)
 
-Baptiste a rejeté la première série : elle faisait « pub ». Son critère : en regardant, on doit avoir envie de jouer.
-On ne fabrique donc plus d'affiches animées. On filme de vraies parties du jeu, avec son clavier, son doigt et ses vrais sons.
+Baptiste a rejeté deux séries. La première faisait « pub ». La deuxième filmait des parties tapées au clavier avec les sons du jeu : bruitages « beaucoup trop enfantins et désagréables aux oreilles », et aucune envie de jouer.
+On fait maintenant des mèmes de 5 à 15 secondes : une phrase où l'on se reconnaît, des cartes en grand, une chute, une vraie musique.
 
 À faire :
-- commencer dans l'action : l'indice est lisible à la première image, et le spectateur cherche la réponse en même temps ;
-- laisser le jeu être drôle : il répond « Ce n'est pas « mon coloc » » avec le plus grand sérieux ;
-- un enjeu par vidéo : une erreur, un chrono, une carte qui manque, une défaite à une lettre près ;
-- couper net à la fin, sur la carte ou sur la défaite ;
-- deux textes ajoutés au plus, courts, en minuscules, comme une pensée de joueur.
+- une seule idée par vidéo, comprise en deux secondes ;
+- la carte porte la blague : son nom, son image, sa rareté (« Pou du pubis », épique) ;
+- texte en minuscules, police TikTok Sans, ton d'un joueur qui parle à ses potes ;
+- musique d'orchestre du domaine public, coupes calées sur un temps fort du morceau ;
+- finir sur la chute, sans rien après.
 
 Interdit :
-- « envoie ça à », « tague », « abonne-toi », « ton score en commentaire », « lien en bio », « gratuit », le nombre de cartes ;
-- logo ajouté, écran de fin, slogan, accroche en capitales, fond jaune ou rouge, musique techno ;
-- ouvrir un pack sans enjeu, ou choisir le tirage (la partie `pack` est suspendue pour cette raison).
+- les sons du jeu, les bruits de clavier et tout bruitage fabriqué ;
+- filmer quelqu'un qui répond au quiz au clavier ;
+- « envoie ça à », « tague », « abonne-toi », « lien en bio », « gratuit », le nombre de cartes ;
+- logo ajouté, écran de fin, slogan, accroche en capitales ;
+- présenter en légende un tirage composé comme un vrai coup de chance.
 
-## Filmer (`film/`)
+Rien n'est programmé sans l'accord de Baptiste sur la vidéo elle-même.
 
-`cd film; python3 parties.py -s mouton` : images de contrôle `mouton-00.jpg`... ; sans `-s` : `mouton.mp4` (1080 x 1920, 30 images par seconde).
-Sans nom, toutes les parties sont rendues. Compter environ 1 à 2 minutes par vidéo.
+## Fabriquer (`film/`)
 
-- `film.py` : le moteur. `tape`, `efface`, `valide`, `doigt`, `att` (attendre), `saut` (coupe : le jeu avance sans être filmé), `cap` (texte), `pose` (cadre la partie au-dessus du clavier), `plan` et `cadre` (gros plans), `vue` (image de contrôle).
-- `parties.py` : une fonction par vidéo. Pour une nouvelle vidéo, copier `mouton` (réponses absurdes), `etoile` (défaite), `poulpe` (très court), `chrono` ou `pack`, puis changer la carte et les réponses.
-- Les réponses sont écrites à l'avance mais c'est le vrai jeu qui réagit. Ne jamais prétendre en légende que c'est une réaction spontanée ou un tirage chanceux.
-- Garder libres : le haut (150 px), le bas (350 px) et la colonne de droite (130 px), couverts par les boutons des applications.
+`cd film; python3 memes.py -s poissons` : images de contrôle ; sans `-s` : la vidéo (1080 x 1920, 30 images par seconde). Sans nom : toutes.
 
-Choisir une carte : `python3 cartes.py` écrit `cards.json` (id, cat, name, r = rareté, cred, clues, fact).
-Garder uniquement les images « Public domain » ou « CC0 » dans `cred`. Pas de personne vivante, de marque, ni de catégorie adulte (XS, X, XP, DG, C).
-Une bonne carte a un premier indice qui se prête à une mauvaise réponse évidente ou idiote. Vérifier les indices sur une source fiable.
+- `memes.py` : une fonction par vidéo. `txt` (texte), `gros` (une ou plusieurs cartes en grand), `finir` (musiques : fichier, début dans le morceau, moment, durée, volume, fondu).
+- `film.py` et `memes.html` : le moteur (horloge, cadrage, images).
+- `son.py` : sort un morceau de l'archive « Musopen DVD » d'archive.org (domaine public) sans tout télécharger. Les morceaux vont dans `son/`, hors dépôt. Exemple : `python3 son.py "Musopen DVD/Grieg - Peer Gynt/Peer Gynt Suite No. 1, Op. 46 - I. Morning.mp3"`.
+- `TikTokSans.ttf` : licence libre OFL.
+- Garder libres : le haut (150 px), le bas (350 px) et la colonne de droite (130 px).
 
-`publiees.json` : anciennes idées, à ne pas refaire. `parties.py` contient les nouvelles.
-Ancien moteur, à ne plus utiliser : `v.html`, `mk.py`, `cap.py`, `legendes.json`.
+Cartes : uniquement les images « Public domain » ou « CC0 » dans `cred`. Pas de personne vivante, de marque, ni de catégorie adulte (XS, X, XP, DG, C).
+
+`publiees.json` : anciennes idées, à ne pas refaire. `memes.py` contient les nouvelles.
+Anciens essais, à ne plus utiliser : `parties.py`, `scene.html`, `v.html`, `mk.py`, `cap.py`, `legendes.json`.
 
 ## Fabrication du jeu
 

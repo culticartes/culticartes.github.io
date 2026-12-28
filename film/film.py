@@ -9,6 +9,7 @@ class Q(http.server.SimpleHTTPRequestHandler):
 def lisse(p): p=max(0,min(1,p));return p*p*(3-2*p)
 def sortie(p): p=max(0,min(1,p));return 1-(1-p)**3
 class Film:
+    scene='scene.html'
     def __init__(s,nom,still=False,graine=1):
         s.nom=nom;s.t=0.;s.still=still;s.n=0;s.ev=[];s.r=random.Random(graine)
         s.o=dict(x=0,y=0,z=1,k=0,ca=0,ct='',cy=300,cs=1,cf=74,dx=540,dy=900,da=0,ds=1);s.anim=[];s.capfin=None;s.ff=None;s.vues=[]
@@ -17,7 +18,7 @@ class Film:
         s.p=await s.cx.new_page();s.p.on('pageerror',lambda e:print('ERR',s.nom,str(e)[:200]))
         await s.cx.add_init_script("if(location.pathname.endsWith('/site/index.html')){try{localStorage.setItem('wikidex-v1',%s)}catch(e){}}"%json.dumps(json.dumps(etat)) if etat else '')
         await s.p.clock.install(time=datetime.datetime(2026,12,28,20,10))
-        await s.p.goto(f'http://127.0.0.1:{PORT}/atelier/film/scene.html');await s.p.evaluate("document.fonts.load('800 74px H')")
+        await s.p.goto(f'http://127.0.0.1:{PORT}/atelier/film/{s.scene}');await s.p.evaluate("document.fonts.load('800 74px H')")
         await s.p.evaluate("document.getElementById('jeu').src='/site/index.html'")
         for _ in range(100):
             await asyncio.sleep(.3);s.g=next((f for f in s.p.frames if f.url.endswith('/site/index.html')),None)
