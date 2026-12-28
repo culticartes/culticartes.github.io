@@ -1,0 +1,16 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Chaque joueur lit, écrit et efface seulement sa propre sauvegarde. Tout le reste est fermé.
+    match /saves/{uid} {
+      function moi() { return request.auth != null && request.auth.uid == uid; }
+      allow get, delete: if moi();
+      allow create, update: if moi()
+        && request.resource.data.keys().hasOnly(['json', 'maj'])
+        && request.resource.data.keys().hasAll(['json', 'maj'])
+        && request.resource.data.json is string
+        && request.resource.data.json.size() < 900000
+        && request.resource.data.maj is int;
+    }
+  }
+}

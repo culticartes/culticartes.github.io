@@ -15,3 +15,9 @@ Disposition attendue : ce dossier dans `atelier/`, un clone de la branche `main`
 Le dossier `jeu/` garde les scripts qui construisent le site (branche `main`) : `build.py` assemble la page, `v30.js` contient l’arrivée rapide, le défi par lien, les défis passés et le rappel, `dev.py` crée les pages de devinettes. `jours.py` vérifie les défis des 460 premiers jours : le lancer après chaque changement.
 
 `v32.css` et `v32.py` ajoutent le thème « album de vignettes », le bouton des packs en fin de partie, le compteur complet et la règle unique de 30 secondes. Ils s'appliquent à la page déjà construite par `build.py`. `RESTE` est le nombre de cartes visibles de l'encyclopédie qui ne sont pas dans les cartes de démarrage : `RESTE=33619 python3 ../atelier/jeu/v32.py`, depuis le dossier du site.
+
+## Comptes joueurs (v33)
+`comptes.js` vit sur la branche main. Il reste éteint tant que `comptes` est vide dans `config.js`.
+Pour l'allumer : projet Firebase, connexion e-mail/mot de passe activée, base Firestore en Europe,
+règles de `jeu/firestore.rules` publiées, puis clé web et identifiant du projet dans `config.js`.
+Essai complet sur le simulateur Firebase : `jeu/essai_comptes.py`.
