@@ -50,6 +50,9 @@ class Film:
         """Laisse finir les animations d'arrivée avant la première image."""
         for _ in range(int(d*30)): await s.p.evaluate('pas(33)');await s.p.clock.run_for(33)
         await s.g.evaluate('__sons.splice(0)')
+    async def net(s):
+        """Redessine les cartes retournées à la bonne résolution (sinon elles restent floues)."""
+        await s.g.evaluate("document.querySelectorAll('.flip-inner').forEach(e=>{const d=e.style.display;e.style.display='none';void e.offsetHeight;e.style.display=d})")
     async def saut(s,d):
         """Coupe franche : le jeu avance de d secondes sans être filmé."""
         for _ in range(int(d*5)): await s.p.clock.run_for(200);await s.p.evaluate('pas(200)')
