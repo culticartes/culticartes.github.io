@@ -2,13 +2,39 @@
 
 Disposition attendue : ce dossier dans `atelier/`, un clone de la branche `main` à côté dans `site/`.
 
-1. Choisir des cartes : `python3 cartes.py` écrit `cards.json` (id, cat, name, r = rareté, cred, clues, fact).
-   Garder uniquement les images « Public domain » ou « CC0 » dans `cred`. Pas de personne vivante, de marque, ni de catégorie adulte (XS, X, XP, DG, C).
-2. Capturer les cartes : `python3 cap.py N39 M36` crée `c/<id>.png`.
-3. Écrire `spec.json` : même forme que `publiees.json`. Types de scènes : hook, card, wall, four, clue, end.
-   Fonds : y jaune, b bleu, r rouge, n nuit. Une vidéo dure 13 à 17 secondes et finit par `end`.
-4. Vérifier les images : `mkdir -p s; python3 mk.py -s` crée `s/*.jpg`. Le nom d'une vidéo commence par deux chiffres.
-5. Rendre : `python3 mk.py` crée les `.mp4` (1080 x 1920) avec un rythme généré.
+## Le principe (depuis le 28 décembre 2026)
+
+Baptiste a rejeté la première série : elle faisait « pub ». Son critère : en regardant, on doit avoir envie de jouer.
+On ne fabrique donc plus d'affiches animées. On filme de vraies parties du jeu, avec son clavier, son doigt et ses vrais sons.
+
+À faire :
+- commencer dans l'action : l'indice est lisible à la première image, et le spectateur cherche la réponse en même temps ;
+- laisser le jeu être drôle : il répond « Ce n'est pas « mon coloc » » avec le plus grand sérieux ;
+- un enjeu par vidéo : une erreur, un chrono, une carte qui manque, une défaite à une lettre près ;
+- couper net à la fin, sur la carte ou sur la défaite ;
+- deux textes ajoutés au plus, courts, en minuscules, comme une pensée de joueur.
+
+Interdit :
+- « envoie ça à », « tague », « abonne-toi », « ton score en commentaire », « lien en bio », « gratuit », le nombre de cartes ;
+- logo ajouté, écran de fin, slogan, accroche en capitales, fond jaune ou rouge, musique techno ;
+- ouvrir un pack sans enjeu.
+
+## Filmer (`film/`)
+
+`cd film; python3 parties.py -s mouton` : images de contrôle `mouton-00.jpg`... ; sans `-s` : `mouton.mp4` (1080 x 1920, 30 images par seconde).
+Sans nom, toutes les parties sont rendues. Compter environ 1 à 2 minutes par vidéo.
+
+- `film.py` : le moteur. `tape`, `efface`, `valide`, `doigt`, `att` (attendre), `saut` (coupe : le jeu avance sans être filmé), `cap` (texte), `pose` (cadre la partie au-dessus du clavier), `plan` et `cadre` (gros plans), `vue` (image de contrôle).
+- `parties.py` : une fonction par vidéo. Pour une nouvelle vidéo, copier `mouton` (réponses absurdes), `etoile` (défaite), `poulpe` (très court), `chrono` ou `pack`, puis changer la carte et les réponses.
+- Les réponses sont écrites à l'avance mais c'est le vrai jeu qui réagit. Ne jamais prétendre en légende que c'est une réaction spontanée ou un tirage chanceux.
+- Garder libres : le haut (150 px), le bas (350 px) et la colonne de droite (130 px), couverts par les boutons des applications.
+
+Choisir une carte : `python3 cartes.py` écrit `cards.json` (id, cat, name, r = rareté, cred, clues, fact).
+Garder uniquement les images « Public domain » ou « CC0 » dans `cred`. Pas de personne vivante, de marque, ni de catégorie adulte (XS, X, XP, DG, C).
+Une bonne carte a un premier indice qui se prête à une mauvaise réponse évidente ou idiote. Vérifier les indices sur une source fiable.
+
+`publiees.json` : anciennes idées, à ne pas refaire. `parties.py` contient les nouvelles.
+Ancien moteur, à ne plus utiliser : `v.html`, `mk.py`, `cap.py`, `legendes.json`.
 
 ## Fabrication du jeu
 
