@@ -119,18 +119,6 @@ async def pere(b,n,st):
     await f.txt("ma mère, depuis la cuisine :\nton père",400,64);await f.vue();await f.att(1.9);await f.txt();await f.bte("indice 2 : il ne sent pas\nle goût sucré");await f.att(1.9)
     await f.txt("ah non.\npas ton père",400,64);await f.vue();await f.att(1.7);await f.flip();await f.txt();await f.bte();await f.att(1.9);await f.finir([(ITAL,.4,0,f.t,1.0,.02)])
 @meme
-async def baleine(b,n,st):
-    f=Meme(n,st);await f.pret(b,['Baleine bleue']);f.cam(1,540,960,0);await f.dos('Baleine bleue');await f.bte("son cœur peut peser\nautour de 180 kilos");await f.txt("22:14\nmoi : non, je vois pas",400,64);await f.vue();await f.att(3.0)
-    await f.gros([]);await f.bte();await f.txt("03:07",880,120,True,True);await f.vue();await f.att(1.5);t=f.t
-    await f.txt("LA BALEINE BLEUE",300,92);await f.gros([dict(n='Baleine bleue',l=300,y=190,holo=1)]);f.o['z']=1.1;f.o['x']=-54;f.o['y']=-96;f.cam(1,540,960,.25,sortie);await f.att(.5);await f.vue();await f.att(1.9);await f.txt("(je réveille tout l'appart)",310,60);await f.vue();await f.att(1.7)
-    await f.finir([(ARIA,5.7,0,t-1.5,1.4,.05),(EGM,.95,t,f.t-t,1.0,.01)])
-@meme
-async def eiffel(b,n,st):
-    f=Meme(n,st);await f.pret(b,['Tour Eiffel']);f.cam(1,540,960,0);await f.dos('Tour Eiffel');await f.bte("elle devait être démontée\nau bout de 20 ans");await f.txt("attends attends\nje l'ai sur le bout de la langue",400,62);await f.vue();await f.att(2.6)
-    for k in '54321': await f.txt(k,385,150);await f.att(.85);(await f.vue()) if k=='3' else None
-    t=f.t;await f.txt("temps écoulé",430,72);await f.flip();await f.att(.9);await f.bte();await f.txt("j'y suis allé trois fois",420,68);await f.vue();await f.att(2.4)
-    await f.finir([(ROI,102.4-t,0,t,1.0,.1),(AASE,45.4,t,f.t-t,1.0,.05)])
-@meme
 async def calamar(b,n,st):
     f=Meme(n,st);await f.pret(b,['Calamar géant']);f.cam(1,540,960,0);await f.dos('Calamar géant');f.cam(1.06,540,1100,12,lambda p:p);await f.txt("trouve-la avant la musique",430,64)
     for i,q in enumerate(["ses yeux ont à peu près\nla taille d'un ballon de foot","il n'a été filmé vivant\ndans son milieu qu'en 2012","il aurait inspiré\nla légende du kraken"]):
