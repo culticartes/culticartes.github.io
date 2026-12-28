@@ -19,9 +19,10 @@ async function appel(url,o){
   return j}
 const auth=(m,b)=>appel(AUTH+m+'?key='+encodeURIComponent(C.cle),{method:'POST',headers:{'Content-Type':'application/json','X-Firebase-Locale':'fr'},body:JSON.stringify(b)});
 function ouvrir(j){X={uid:j.localId,email:j.email,jeton:j.idToken,fin:Date.now()+(+j.expiresIn-120)*1000,suite:j.refreshToken};garder()}
+const renouveler=suite=>appel(JETON+'?key='+encodeURIComponent(C.cle),{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'grant_type=refresh_token&refresh_token='+encodeURIComponent(suite)});
 async function jeton(){
   if(Date.now()<X.fin)return X.jeton;
-  let j;try{j=await appel(JETON+'?key='+encodeURIComponent(C.cle),{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'grant_type=refresh_token&refresh_token='+encodeURIComponent(X.suite)})}
+  let j;try{j=await renouveler(X.suite)}
   catch(e){if(e.statut===400||e.statut===403)throw new Erreur('RECONNEXION',401);throw e}
   X.jeton=j.id_token;X.suite=j.refresh_token;X.fin=Date.now()+(+j.expires_in-120)*1000;garder();return X.jeton}
 async function doc(methode,corps,vite){
@@ -51,6 +52,11 @@ function fusion(a,b){
   for(const [j,d] of Object.entries(neuf.daily||{})){const v=r.daily[j];if(!v||(d.res||[]).length>=(v.res||[]).length)r.daily[j]=d}
   for(const k of ['coins','xp','lvl','points','packs','duels','chronoBest','sold','earned','auctionsWon','freeWins'])if(k in r)r[k]=mx(vieux[k],neuf[k]);
   for(const k of ['stats','inv']){r[k]={};for(const n of new Set([...Object.keys(vieux[k]||{}),...Object.keys(neuf[k]||{})])){const x=(vieux[k]||{})[n],y=(neuf[k]||{})[n];r[k][n]=typeof (y===undefined?x:y)==='number'?mx(x,y):(y===undefined?x:y)}}
+  /* Marché : on garde toutes les ventes, toutes les mises et les identités qui vont avec */
+  r.mbids=Object.assign({},vieux.mbids,neuf.mbids);
+  const ventes={};for(const L of [...(vieux.myAuc||[]),...(neuf.myAuc||[])])if(!ventes[L.id]||L.status!=='open')ventes[L.id]=L;
+  r.myAuc=Object.values(ventes).sort((x,y)=>y.starts-x.starts).slice(0,60);
+  if(vieux.mk||neuf.mk)r.mk={cur:(neuf.mk||vieux.mk).cur,id:Object.assign({},vieux.mk&&vieux.mk.id,neuf.mk&&neuf.mk.id)};
   const s1=vieux.streak||{},s2=neuf.streak||{};r.streak=Object.assign({},(s1.last||0)>(s2.last||0)?s1:s2);r.streak.best=mx(s1.best,s2.best);
   r.updatedAt=Date.now();return r}
 
@@ -127,7 +133,7 @@ function fenetre(mode='creer'){
       ok.disabled=true;ok.textContent='Un instant…';
       try{
         if(mo==='oubli'){await auth('sendOobCode',{requestType:'PASSWORD_RESET',email}).catch(x=>{if(!/EMAIL_NOT_FOUND/.test(x.code))throw x});dessiner('entrer',email);m.querySelector('.sheet p').textContent='Si un compte existe avec cette adresse, un e-mail vient de partir. Regarde aussi dans les indésirables.';return}
-        if(mo==='effacer'){const j=await auth('signInWithPassword',{email,password,returnSecureToken:true});const vu=X;ouvrir(j);Object.assign(X,{vu:vu.vu,maj:vu.maj});clearTimeout(minuteur);await doc('DELETE').catch(x=>{if(x.statut!==404)throw x});await auth('delete',{idToken:X.jeton});vider('Ton compte est supprimé');return}
+        if(mo==='effacer'){const j=await auth('signInWithPassword',{email,password,returnSecureToken:true});const vu=X;ouvrir(j);Object.assign(X,{vu:vu.vu,maj:vu.maj});clearTimeout(minuteur);await doc('DELETE').catch(x=>{if(x.statut!==404)throw x});await auth('delete',{idToken:X.jeton});if(window.MARCHE&&MARCHE.oublier)await MARCHE.oublier();vider('Ton compte est supprimé');return}
         const j=await auth(mo==='creer'?'signUp':'signInWithPassword',{email,password,returnSecureToken:true});
         ouvrir(Object.assign({email},j));etat='attente';
         if(mo==='creer')auth('sendOobCode',{requestType:'VERIFY_EMAIL',idToken:X.jeton}).catch(()=>{});
@@ -174,8 +180,8 @@ setTimeout(porte,420);
 /* ---------- Pages légales ---------- */
 const change=(k,l)=>{const f=DOCS[k][1];DOCS[k][1]=()=>l.reduce((t,[a,b])=>{if(!t.includes(a))console.warn('Texte légal introuvable :',a.slice(0,50));return t.replace(a,b)},f())};
 change('privacy',[['stockée uniquement dans votre navigateur','stockée dans votre navigateur'],
- ['<tr><td>Adresse IP','<tr><td>Si vous créez un compte : adresse e-mail, mot de passe (haché par Google, illisible pour l\'éditeur), identifiant, dates de création et de connexion, copie de votre progression</td><td>Vous connecter et retrouver votre collection sur vos appareils (exécution du contrat, art. 6.1.b du RGPD)</td><td>Jusqu\'à la suppression du compte, possible à tout moment dans Profil, « Mon compte »</td></tr><tr><td>Adresse IP'],
- ['L\'éditeur ne reçoit pas votre progression. Le jeu ne demande pas de compte, ne contient pas de publicité et ne mesure pas l\'audience.','Le compte est facultatif. Si vous jouez en invité, l\'éditeur ne reçoit pas votre progression. Le jeu ne contient pas de publicité et ne mesure pas l\'audience.'],
+ ['<tr><td>Adresse IP','<tr><td>Si vous créez un compte : adresse e-mail, mot de passe (haché par Google, illisible pour l\'éditeur), identifiant, dates de création et de connexion, copie de votre progression</td><td>Vous connecter et retrouver votre collection sur vos appareils (exécution du contrat, art. 6.1.b du RGPD)</td><td>Jusqu\'à la suppression du compte, possible à tout moment dans Profil, « Mon compte »</td></tr><tr><td>Si vous vendez ou enchérissez sur le marché : identifiant technique aléatoire, carte, prix et dates de l\'enchère, visibles des autres joueurs sans votre nom ni votre adresse</td><td>Faire fonctionner les enchères entre joueurs (exécution du contrat, art. 6.1.b du RGPD)</td><td>Jusqu\'au règlement de l\'enchère par le vendeur et l\'acheteur</td></tr><tr><td>Adresse IP'],
+ ['L\'éditeur ne reçoit pas votre progression. Le jeu ne demande pas de compte, ne contient pas de publicité et ne mesure pas l\'audience.','Le compte est facultatif. Si vous jouez en invité, l\'éditeur ne reçoit pas votre progression, sauf les enchères que vous publiez sur le marché. Le jeu ne contient pas de publicité et ne mesure pas l\'audience.'],
  ['<h3>Transferts</h3><p>','<h3>Sous-traitant</h3><p>Les comptes et les copies de progression sont gérés par Google Firebase (Google Ireland Limited et Google LLC). Les progressions sont enregistrées dans l\'Union européenne ; les données de connexion peuvent être traitées aux États-Unis. <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">Confidentialité de Firebase</a></p><h3>Transferts</h3><p>']]);
 change('cookies',[['Cet enregistrement est nécessaire','Si vous avez un compte, votre session est gardée sous le nom « cc-compte ». Cet enregistrement est nécessaire']]);
 change('cgu',[['Aucun compte n\'est nécessaire.','Le compte est facultatif et gratuit : il copie votre progression en ligne. Gardez votre mot de passe pour vous. Un compte utilisé pour perturber le service peut être supprimé.'],['sans avoir téléchargé de sauvegarde','sans compte et sans avoir téléchargé de sauvegarde']]);
@@ -184,5 +190,5 @@ change('cgu',[['Aucun compte n\'est nécessaire.','Le compte est facultatif et g
 try{const t=sessionStorage.getItem('cc-mot');if(t){sessionStorage.removeItem('cc-mot');setTimeout(()=>toast(t,X?X.email:'Tu joues en invité'),900)}}catch(e){}
 if(X)synchro({tirer:true,demarrage:true});
 render();
-window.COMPTES={synchro,fenetre,fusion,etat:()=>({etat,X})};
+window.COMPTES={base:{appel,auth,renouveler,RACINE,DOCU},synchro,fenetre,fusion,etat:()=>({etat,X})};
 })();
