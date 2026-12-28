@@ -14,8 +14,9 @@
 @font-face{font-family:T;font-weight:300 900;src:url(TikTokSans.ttf)}
 #noir{position:absolute;inset:0;background:#000;display:none}
 #tx{position:absolute;left:90px;right:90px;text-align:center;font:600 64px/1.24 T;color:#fff;-webkit-text-stroke:11px #000;paint-order:stroke fill;white-space:pre-line;display:none}
+#bx{position:absolute;left:70px;right:70px;text-align:center;display:none}#bx span{display:inline;background:#fff;color:#111;font:600 56px/1.52 T;padding:9px 22px;border-radius:14px;box-decoration-break:clone;-webkit-box-decoration-break:clone;white-space:pre-line}
 #tx.nu{-webkit-text-stroke:0;font-weight:500}
-</style><body><div id=cam><iframe id=jeu></iframe></div><div id=kb></div><div id=noir></div><div id=tx></div><div id=cap></div><div id=dg></div><script>
+</style><body><div id=cam><iframe id=jeu></iframe></div><div id=kb></div><div id=noir></div><div id=tx></div><div id=bx><span></span></div><div id=cap></div><div id=dg></div><script>
 const $=i=>document.getElementById(i),R=['azertyuiop','qsdfghjklm','wxcvbn'];
 $('kb').innerHTML=R.map((r,j)=>`<div class=r>${j==2?'<i class=w>⇧</i>':''}${[...r].map(k=>`<i data-k="${k}">${k}</i>`).join('')}${j==2?'<i data-k="\'">\'</i><i class=w data-k="del">⌫</i>':''}</div>`).join('')+'<div class=r><i class=w>123</i><i class=sp data-k=" "></i><i class=ok data-k="ok">OK</i></div>';
 const base=c=>c.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
@@ -23,6 +24,7 @@ function touche(c){document.querySelectorAll('#kb .on').forEach(e=>e.classList.r
 const pistes=new Map();
 function pas(ms){for(const d of [document,$('jeu').contentDocument]){if(!d)continue;for(const a of d.getAnimations({subtree:true})){let t=pistes.get(a);if(t===undefined){t=0;try{a.pause()}catch(e){continue}}else t+=ms;pistes.set(a,t);
   const f=a.effect?a.effect.getComputedTiming().endTime:0;try{if(t>=f&&isFinite(f)){a.finish()}else a.currentTime=t}catch(e){}}}}
+function bte(t,y,f){const e=$('bx');e.style.display=t?'block':'none';e.style.top=y+'px';e.firstChild.textContent=t||'';e.firstChild.style.fontSize=(f||56)+'px'}
 function txt(t,y,f,nu,noir){const e=$('tx');e.textContent=t||'';e.style.display=t?'block':'none';e.style.top=y+'px';e.style.fontSize=(f||64)+'px';e.className=nu?'nu':'';$('noir').style.display=noir?'block':'none'}
 function etat(o){$('cam').style.transform=`translate(${o.x}px,${o.y}px) scale(${o.z})`;$('kb').style.transform=`translateY(${-600*o.k}px)`;
  const c=$('cap');c.style.opacity=o.ca;if(o.ct!==undefined&&c.textContent!==o.ct)c.textContent=o.ct;c.style.top=o.cy+'px';c.style.transform=`scale(${o.cs})`;c.style.transformOrigin='0 50%';c.style.fontSize=(o.cf||74)+'px';

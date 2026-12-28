@@ -28,6 +28,7 @@ Rien n'est programmé sans l'accord de Baptiste sur la vidéo elle-même.
 `cd film; python3 memes.py -s poissons` : images de contrôle ; sans `-s` : la vidéo (1080 x 1920, 30 images par seconde). Sans nom : toutes.
 
 - `memes.py` : une fonction par vidéo. `txt` (texte), `gros` (une ou plusieurs cartes en grand), `finir` (musiques : fichier, début dans le morceau, moment, durée, volume, fondu).
+- Deuxième série, « trouver la réponse soi-même » : `bte` (l'indice, en noir sur blanc), `dos` (carte face cachée), `flip` (retourner la carte). Les indices viennent du jeu. On montre quelqu'un qui cherche, se trompe ou trouve, jamais un clavier.
 - `film.py` et `memes.html` : le moteur (horloge, cadrage, images).
 - `son.py` : sort un morceau de l'archive « Musopen DVD » d'archive.org (domaine public) sans tout télécharger. Les morceaux vont dans `son/`, hors dépôt. Exemple : `python3 son.py "Musopen DVD/Grieg - Peer Gynt/Peer Gynt Suite No. 1, Op. 46 - I. Morning.mp3"`.
 - `TikTokSans.ttf` : licence libre OFL.
