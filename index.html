@@ -2,7 +2,7 @@
 <html lang="fr" data-theme="dark">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-zOD+eD9VUVJQ5lbVnZl2T0+/6WJfK6rAHKhAmNL4z2Q=' 'sha256-WgIVStc219SkeKIp/7Cdm3siM3Or6leFg4aRiVryxS0=' 'sha256-YYic3RH/dHU0T5gIjL+X0VzFULdiXcuPM5PPmR/bfdQ=' 'sha256-pPf/B5Qel13ZxeGwMGmjR5oz1IqCR/2la61kPkJhhRY=' 'sha256-gD5CcYEoKN9MC3n84x0a8WSk/hJAr5+HEg5iTCk7OsQ='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-bpVpXZEoePi+C+w9TGmQfMDWsD7+ArHCJ7+UtX+7n9g=' 'sha256-WgIVStc219SkeKIp/7Cdm3siM3Or6leFg4aRiVryxS0=' 'sha256-YYic3RH/dHU0T5gIjL+X0VzFULdiXcuPM5PPmR/bfdQ=' 'sha256-pPf/B5Qel13ZxeGwMGmjR5oz1IqCR/2la61kPkJhhRY=' 'sha256-gD5CcYEoKN9MC3n84x0a8WSk/hJAr5+HEg5iTCk7OsQ='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>CultiCartes, le jeu de culture générale à collectionner</title>
 <meta name="description" content="Devine un sujet en cinq indices et collectionne plus de 36 000 cartes. Un nouveau défi chaque jour, le même pour tout le monde. Gratuit, réservé aux 18 ans et plus.">
@@ -760,7 +760,7 @@ input[type=search]{width:100%;min-height:50px;padding:10px 14px;font:500 17px va
 <script src="config.js"></script>
 <script>
 /* Première visite : on commence avec les cartes écrites à la main, le reste arrive ensuite */
-window.SUITE=["encyclo.js?v=4937a64c","encyclo2.js?v=5433551e"];
+window.SUITE=["encyclo.js?v=4937a64c","encyclo2.js?v=8d6f086b"];
 window.LEGER=(()=>{try{const s=JSON.parse(localStorage.getItem('wikidex-v1')||'null');return !s||!(s.complet||(s.stats&&s.stats.played>0))}catch(e){return true}})();
 if(!LEGER)SUITE.forEach(u=>{const l=document.createElement('link');l.rel='preload';l.as='script';l.href=u;document.head.appendChild(l)});
 (()=>{const D=[["Il a trois cœurs.","Son sang est bleu.","Il change de couleur en un instant.","Il a huit bras.","Le poulpe"],["Elle devait être démontée au bout de 20 ans.","Elle est faite de 18 000 pièces de fer.","Elle grandit de quelques centimètres en été.","C'est la Dame de fer de Paris.","La tour Eiffel"],["Sa peau est noire.","Ses poils sont transparents et creux.","Il chasse le phoque sur la banquise.","C'est le grand ours blanc de l'Arctique.","L'ours polaire"]],d=D[Math.floor(Math.random()*D.length)];
@@ -784,7 +784,7 @@ document.querySelector('#charge>div').insertAdjacentHTML('beforeend','<ol class=
 <div class="toasts" id="toasts" aria-live="polite"></div>
 
 <script>if(!window.LEGER)SUITE.forEach(u=>document.write('<script src="'+u+'"><\/script>'))</script>
-<script src="cols.js?v=e5b98df5"></script><script src="fame.js?v=8db856db"></script><script src="img3.js?v=100b9698"></script><script src="cat2.js?v=caf9ddaf"></script><script src="cat3.js?v=794275d5"></script>
+<script src="cols.js?v=d757d475"></script><script src="fame.js?v=8db856db"></script><script src="img3.js?v=100b9698"></script><script src="cat2.js?v=caf9ddaf"></script><script src="cat3.js?v=794275d5"></script>
 <script>/* v25 : personnages ajoutés aux univers, œuvres mineures retirées des collections, collection Catch */(function(){const F=window.COLFIX,M=window.COLM;if(!F||!M)return;for(const u in F.rem){const r=new Set(F.rem[u]);if(M[u])M[u]=M[u].filter(i=>!r.has(i))}for(const u in F.add){M[u]=[...new Set((F.add[u]||[]).concat(M[u]||[]))]}window.COLS=(window.COLS||[]).concat(F.cols);Object.assign(M,F.colm)})();</script>
 <script>window.COLS=(window.COLS||[]).concat([["kamasutra","Kamasutra","XP","🔥"],["drogues","Drogues","DG","💊"],["starsx","Stars du X","XS","⭐"]]);window.COLM=Object.assign(window.COLM||{},{drogues:["C14","C21","C17","C22","C8","C5","C3","C34"].concat((window.ENC_RAW3||[]).filter(l=>l.split("|")[1]==="DG").map(l=>l.split("|")[0])),starsx:(window.ENC_RAW3||[]).filter(l=>l.split("|")[1]==="XS").map(l=>l.split("|")[0])});window.COLM=Object.assign(window.COLM||{},{kamasutra:["X39", "X40", "X41", "X42", "X43", "X44", "X45", "X46", "XP1", "XP2", "XP3", "XP4", "XP5", "XP6", "XP7", "XP8", "XP9", "XP10", "XP11", "XP12", "XP13", "XP14", "XP15", "XP16", "XP17", "XP18", "XP19", "XP20", "XP21", "XP22", "XP23", "XP24", "XP25", "XP26", "XP27", "XP28", "XP29", "XP30", "XP31", "XP32", "XP33"]});</script>
 <script>
